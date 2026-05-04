@@ -1,0 +1,17 @@
+<mat-card class="art-card" (click)="openDetail.emit(artwork())">
+  <img [src]="getImage()" [alt]="getTitle()" class="card-image" />
+
+  <mat-card-content>
+    <p class="title">{{ getTitle() }}</p>
+    <p class="artist">{{ artwork().artist_display || 'Unknown' }}</p>
+    <p class="date">{{ artwork().date_display }}</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-icon-button (click)="toggleFav.emit(artwork().id); $event.stopPropagation()"
+            [color]="isFavorite() ? 'warn' : ''">
+      <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+    <button mat-button (click)="openDetail.emit(artwork()); $event.stopPropagation()">Open</button>
+  </mat-card-actions>
+</mat-card>

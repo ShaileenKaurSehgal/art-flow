@@ -1,0 +1,83 @@
+.gallery-container { max-width: 1200px; margin: 0 auto; }
+
+.search-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+
+  .search-field { flex: 1; min-width: 250px; }
+  .dept-field { width: 220px; }
+}
+
+.loading, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+}
+
+.result-count {
+  color: #888;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.art-card {
+  cursor: pointer;
+  transition: transform 0.2s;
+  &:hover { transform: translateY(-4px); }
+}
+
+.artwork-id { color: #888; font-size: 0.85rem; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.detail-panel {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+
+  img.detail-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+
+  h2 { margin-bottom: 0.5rem; }
+  .artist { color: #aaa; margin-bottom: 0.25rem; }
+  .meta { color: #888; font-size: 0.85rem; margin-bottom: 0.25rem; }
+  .dept { color: #666; font-size: 0.8rem; margin-bottom: 1rem; }
+}
+
+.close-btn { position: absolute; top: 1rem; right: 1rem; }
+.studio-btn { width: 100%; margin-top: 1rem; }

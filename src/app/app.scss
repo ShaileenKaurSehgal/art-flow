@@ -1,0 +1,15 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+main { padding: 2rem; }
+
+.spacer { flex: 1; }
+
+.active { font-weight: bold; }
+
+.logo {
+  text-decoration: none;
+  color: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}

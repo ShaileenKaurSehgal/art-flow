@@ -1,0 +1,73 @@
+<div class="studio-container">
+
+  @if (!activePainting()) {
+    <div class="empty-state">
+      <mat-icon>palette</mat-icon>
+      <h2>No painting selected</h2>
+      <p>Go to the Gallery, open a painting and click "Open in Studio"</p>
+    </div>
+  }
+
+  @if (activePainting()) {
+    <div class="studio-layout">
+
+      <!-- Painting header -->
+      <div class="painting-header">
+        <img [src]="activePainting()!.imageUrl"
+             [alt]="activePainting()!.title"
+             class="thumb" />
+        <div>
+          <h2>{{ activePainting()!.title }}</h2>
+          <p class="artist">{{ activePainting()!.artist }}</p>
+        </div>
+      </div>
+
+      <!-- Original + Edited side by side -->
+      <div class="compare-area">
+
+        <div class="panel">
+          <p class="panel-label">Original</p>
+          <img [src]="activePainting()!.imageUrl"
+               [alt]="activePainting()!.title"
+               class="painting-img" />
+        </div>
+
+        <div class="panel">
+          <p class="panel-label">Your Edit</p>
+          @if (colorExtraction.isLoading()) {
+            <div class="canvas-loading">
+              <mat-spinner diameter="40" />
+              <p>Extracting colors...</p>
+            </div>
+          }
+          @if (colorExtraction.error()) {
+            <div class="canvas-loading">
+              <mat-icon>broken_image</mat-icon>
+              <p>Could not load image for editing</p>
+            </div>
+          }
+          <canvas #canvas class="art-canvas"
+                  [class.hidden]="colorExtraction.isLoading() || colorExtraction.error()">
+          </canvas>
+        </div>
+
+      </div>
+
+      <!-- Per-color intensity sliders -->
+      <div class="sliders-panel">
+        <p class="panel-label">Adjust Color Intensity</p>
+        <p class="hint">Slide right to brighten · Slide left to darken</p>
+
+        @for (pair of colorPairs(); track pair.hex; let i = $index) {
+          <app-color-intensity-slider
+            [color]="pair.hex"
+            [label]="pair.name"
+            [intensity]="pair.intensity"
+            (intensityChange)="updateIntensity(i, $event)" />
+        }
+      </div>
+
+    </div>
+  }
+
+</div>

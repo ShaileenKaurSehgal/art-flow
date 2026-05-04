@@ -1,0 +1,92 @@
+<div class="gallery-container">
+
+  <div class="search-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search artworks</mat-label>
+      <input matInput [value]="searchQuery()" (input)="onSearchInput($event)"
+             placeholder="e.g. impressionism, sunflowers, portrait" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="dept-field">
+      <mat-label>Department</mat-label>
+      <mat-select [value]="selectedDepartment()" (valueChange)="selectedDepartment.set($event)">
+        @for (dept of departments; track dept) {
+          <mat-option [value]="dept">{{ dept }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (searchResults.isLoading()) {
+    <div class="loading">
+      <mat-spinner diameter="48" />
+      <p>Searching artworks...</p>
+    </div>
+  }
+
+  @if (searchResults.error()) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      <p>Something went wrong. Try a different search.</p>
+    </div>
+  }
+
+  @if (searchResults.hasValue()) {
+    <p class="result-count">
+      {{ searchResults.value()!.pagination.total | number }} results
+      — page {{ currentPage() }} of {{ totalPages() }}
+    </p>
+
+    <div class="art-grid">
+      @for (artwork of artworks(); track artwork.id) {
+        <app-artwork-card
+          [artwork]="artwork"
+          [isFavorite]="isFavorite(artwork.id)"
+          (openDetail)="selectArtwork($event)"
+          (toggleFav)="toggleFavorite($event)" />
+      }
+    </div>
+
+    <div class="pagination">
+      <button mat-button (click)="prevPage()" [disabled]="currentPage() === 1">
+        <mat-icon>chevron_left</mat-icon> Prev
+      </button>
+      <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button mat-button (click)="nextPage()" [disabled]="currentPage() === totalPages()">
+        Next <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  }
+
+  @if (selectedArtwork()) {
+    <div class="detail-overlay" (click)="closeDetail()">
+      <div class="detail-panel" (click)="$event.stopPropagation()">
+        <button mat-icon-button class="close-btn" (click)="closeDetail()">
+          <mat-icon>close</mat-icon>
+        </button>
+
+        <img [src]="metService.getImageUrl(selectedArtwork()!.image_id, 800)"
+             [alt]="selectedArtwork()!.title"
+             class="detail-image" />
+
+        <h2>{{ selectedArtwork()!.title || 'Untitled' }}</h2>
+        <p class="artist">{{ selectedArtwork()!.artist_display || 'Unknown Artist' }}</p>
+        <p class="meta">{{ selectedArtwork()!.date_display }} · {{ selectedArtwork()!.medium_display }}</p>
+        <p class="dept">{{ selectedArtwork()!.department_title }}</p>
+
+        @if (artworkDetail.isLoading()) {
+          <mat-spinner diameter="24" />
+        }
+
+        @if (artworkDetail.hasValue() && artworkDetail.value()!.data.description) {
+          <p class="description" [innerHTML]="artworkDetail.value()!.data.description"></p>
+        }
+
+        <button mat-raised-button color="primary" class="studio-btn" (click)="sendToStudio()">
+          🎨 Open in Studio
+        </button>
+      </div>
+    </div>
+  }
+
+</div>
